@@ -304,6 +304,12 @@ function displayModels(preview=false){
  const count=list.length+' produit'+(list.length===1?'':'s')
  if(preview===true){
   $('#previewCount').textContent=count
+  filters.querySelectorAll('details').forEach(section=>{
+   const summary=section.querySelector('summary')
+   const n=section.querySelectorAll('input:checked').length
+   summary.querySelector('span')?.remove()
+   if(n)summary.insertAdjacentHTML('beforeend',`<span>(${n})</span>`)
+  })
   return
  }
  const relevance=i=>selected.filter(el=>groups[el.dataset.group][el.value][1](i)).length+
