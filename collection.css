@@ -181,7 +181,11 @@ main.store{font:400 clamp(13px,.94vw,17px)/1.4 var(--site-font);padding:1.6vw 2.
 #filters .desktop-sort input{appearance:none;border:1px solid #111;border-radius:50%;background:white}
 #filters .desktop-sort input:checked{background:radial-gradient(circle,#111 44%,white 47%)}
 #filters .desktop-sort label:hover{text-decoration:underline;text-underline-offset:3px}
-#filters .desktop-sort #sort-note{text-align:left;color:#606060;font-size:.9em}
+.results .sort-bar{gap:16px;margin-bottom:24px}
+.results .sort-bar label{width:clamp(280px,25vw,360px)}
+.results .sort-bar select{height:46px;border-radius:6px;border-color:#d6d8dc;padding-left:19px}
+.results .sort-bar select:is(:hover,:focus-visible){border-color:#111}
+.results .sort-bar output{font-weight:500}
 #models .bag-card .photo{position:relative}
 #models .bag-card .photo:after{content:"";position:absolute;inset:0;background:#fef8f0;mix-blend-mode:multiply;pointer-events:none}
 #models .bag-card .bag-info{padding:1.45em 6.5% 0;gap:.45em}

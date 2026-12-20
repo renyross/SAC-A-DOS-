@@ -410,12 +410,14 @@ function syncSort(){
 }
 function applySelection(){
  applied=selection()
+ if(!mobileFilters.matches)syncSort()
  displayModels()
 }
 function placeFilters(){
  if(drawer.open)drawer.close()
  setChoices(applied)
  if(mobileFilters.matches){
+  $('.filter-trigger').append($('#total'))
   desktopHeading.remove()
   desktopSort.remove()
   $('.filter-content').append(sortBar,sortNote,$('#activeChoices'),filters)
@@ -427,7 +429,8 @@ function placeFilters(){
   $('.shop-layout').prepend(filters)
   availability.remove()
   desktopHeading.append(resetFilters)
-  desktopSort.append(sortNote)
+  $('.results').prepend(sortBar,sortNote)
+  sortBar.prepend($('#total'))
   filters.append(priceFilter)
   filters.querySelectorAll('details').forEach(section=>section.open=false)
   filters.prepend(desktopHeading,desktopSort)
@@ -439,7 +442,7 @@ mobileFilters.addEventListener('change',placeFilters)
 filters.onchange=sortField.onchange=()=>mobileFilters.matches?displayModels(true):applySelection()
 resetFilters.onclick=()=>{
  setChoices({selected:[],order:''})
- if(!mobileFilters.matches){syncSort();applySelection()}
+ if(!mobileFilters.matches)applySelection()
 }
 $('#applyFilters').onclick=()=>{
  applySelection()
