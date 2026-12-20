@@ -356,14 +356,48 @@ $('#closeFilters').onclick=()=>drawer.close()
 drawer.onclick=event=>{
  if(event.target===drawer && event.clientX>=drawer.getBoundingClientRect().right)drawer.close()
 }
-drawer.onchange=()=>displayModels(true)
-$('#resetFilters').onclick=()=>setChoices({selected:[],order:''})
-$('#applyFilters').onclick=()=>{
+const mobileFilters=matchMedia('(max-width:760px)')
+const sortBar=$('.sort-bar')
+const sortNote=$('#sort-note')
+const resetFilters=$('#resetFilters')
+const availability=filters.firstElementChild
+const priceFilter=availability.nextElementSibling
+function applySelection(){
  applied=selection()
  displayModels()
+}
+function placeFilters(){
+ if(drawer.open)drawer.close()
+ setChoices(applied)
+ if(mobileFilters.matches){
+  $('.filter-trigger').append($('#total'))
+  $('.filter-content').append(sortBar,sortNote,filters)
+  $('.filter-actions').prepend(resetFilters)
+  resetFilters.textContent='Tout effacer'
+  filters.prepend(availability,priceFilter)
+  filters.querySelectorAll('details').forEach(section=>section.open=false)
+ }else{
+  $('.shop-layout').prepend(filters)
+  $('.results').prepend(sortBar,sortNote)
+  sortBar.prepend($('#total'))
+  availability.remove()
+  filters.append(priceFilter,resetFilters)
+  priceFilter.open=true
+  resetFilters.textContent='Effacer les filtres'
+ }
+ displayModels()
+}
+mobileFilters.addEventListener('change',placeFilters)
+filters.onchange=sortField.onchange=()=>mobileFilters.matches?displayModels(true):applySelection()
+resetFilters.onclick=()=>{
+ setChoices({selected:[],order:''})
+ if(!mobileFilters.matches)applySelection()
+}
+$('#applyFilters').onclick=()=>{
+ applySelection()
  drawer.close()
 }
-displayModels()
+placeFilters()
 function historyBags(){
  const recent=$('#recent')
  if(!recent)return
