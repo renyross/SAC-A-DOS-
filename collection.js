@@ -264,6 +264,8 @@ const shades=names.map(name=>name.split(' — ')[1]
  .replace(/^(Cuir|Roll top|Mini|Ourson|Compression|Isotherme|Toile) /,'')
  .replace(/ \d+″$/,'').replace(/^./,c=>c.toUpperCase()))
 const tagged=(label,id)=>[label,i=>tags[i].includes(id)]
+facet('Disponibilité',[],false,'Les stocks ne sont pas renseignés pour cette collection.')
+facet('Prix',[[0,50],[50,80],[80,100],[100,Infinity]].map(([a,b])=>[b===Infinity?'100 € et plus':a+' € à moins de '+b+' €',i=>prices[i]>=a&&prices[i]<b]))
 facet('Couleur',[...new Set(shades)].sort((a,b)=>a.localeCompare(b,'fr')).map(label=>
  [label,i=>shades[i]===label,colors[shades.indexOf(label)]]))
 facet('Fonction',[6,7,8,9,10,11,14,15,16,19,21,25,27,28,29,31,32,42,49,50,51,53,54].map(id=>
@@ -277,25 +279,33 @@ facet('Usage et public',[
  ['Randonnée femme',i=>tags[i].includes(16)&&tags[i].includes(1)],
  ['Randonnée homme',i=>tags[i].includes(16)&&tags[i].includes(0)]
 ])
-facet('Prix',[[0,50],[50,80],[80,100],[100,Infinity]].map(([a,b])=>[b===Infinity?'100 € et plus':a+' € à moins de '+b+' €',i=>prices[i]>=a&&prices[i]<b]),true)
-if(matchMedia('(max-width:760px)').matches)filters.querySelectorAll('details').forEach(el=>el.open=false)
-filters.insertAdjacentHTML('beforeend','<button id="resetFilters">Effacer les filtres</button>')
 function previewBag(i){
  show(names[i],`<a href="${productUrl(i)}">${photo(i)}Voir la fiche produit</a><p>${money(i)}</p><button onclick="addBag(${i})">Ajouter au panier</button>`)
 }
 const womenSelection=current===0?showcase(1,false):null
 const menSelection=current===0?showcase(0,true):null
-function displayModels(){
- const selected=Array.from(filters.querySelectorAll('input:checked'))
+const drawer=$('#filterDrawer')
+const sortField=$('#sort')
+const choices=[...filters.querySelectorAll('input')]
+let applied={selected:[],order:''}
+function selection(){
+ return {selected:choices.filter(input=>input.checked),order:sortField.value}
+}
+function displayModels(preview=false){
+ const {selected,order}=preview===true?selection():applied
  const list=models.filter(i=>groups.every((options,g)=>{
   const checked=selected.filter(el=>Number(el.dataset.group)===g)
   return !checked.length||checked.some(el=>options[el.value][1](i))
  }))
- const order=$('#sort').value
  const note=$('#sort-note')
  note.textContent=order==='sales'?'Aucune vente enregistrée. Les modèles restent dans l’ordre de la sélection.':
   ['oldest','newest'].includes(order)?'Tri selon l’ordre d’ajout au catalogue, les dates exactes ne sont pas renseignées.':''
  note.hidden=!note.textContent
+ const count=list.length+' produit'+(list.length===1?'':'s')
+ if(preview===true){
+  $('#previewCount').textContent=count
+  return
+ }
  const relevance=i=>selected.filter(el=>groups[el.dataset.group][el.value][1](i)).length+
   (category?1/(1+tags[i].indexOf(current)):0)+1/tags[i].length
  const compare={
@@ -308,7 +318,7 @@ function displayModels(){
   newest:(a,b)=>b-a
  }
  if(compare[order])list.sort(compare[order])
- $('#total').textContent=list.length+' produit'+(list.length>1?'s':'')
+ $('#total').textContent=count
  $('#models').innerHTML=list.map(i=>tile(i)).join('')||'<p>Aucun sac ne correspond à ces filtres.</p>'
  if(womenSelection && list.length){
   const grid=$('#models')
@@ -327,12 +337,25 @@ if(womenSelection){
   matchMedia('(max-width:'+breakpoint+'px)').addEventListener('change',displayModels)
  }
 }
-filters.onchange=displayModels
-$('#sort').onchange=displayModels
-$('#resetFilters').onclick=()=>{
- filters.querySelectorAll('input').forEach(input=>input.checked=false)
- $('#sort').value=''
+function setChoices(state){
+ choices.forEach(input=>input.checked=state.selected.includes(input))
+ sortField.value=state.order
+ displayModels(true)
+}
+$('#openFilters').onclick=()=>{
+ setChoices(applied)
+ drawer.showModal()
+}
+$('#closeFilters').onclick=()=>drawer.close()
+drawer.onclick=event=>{
+ if(event.target===drawer && event.clientX>=drawer.getBoundingClientRect().right)drawer.close()
+}
+drawer.onchange=()=>displayModels(true)
+$('#resetFilters').onclick=()=>setChoices({selected:[],order:''})
+$('#applyFilters').onclick=()=>{
+ applied=selection()
  displayModels()
+ drawer.close()
 }
 displayModels()
 function historyBags(){

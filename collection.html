@@ -21,23 +21,14 @@
 <div class="browse"><button aria-label="Collection précédente">‹</button><button aria-label="Collection suivante">›</button></div>
 <nav id="shortcuts" aria-label="Collections"></nav>
 <div class="shop-layout">
-<section id="filters" aria-label="Filtres"></section>
 <div class="results">
-<div class="sort-bar">
+<div class="filter-trigger">
+ <button id="openFilters" aria-haspopup="dialog" aria-controls="filterDrawer">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 7h12m6 0h4M1 17h4m6 0h12"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+  Filtrer et trier
+ </button>
  <output id="total" aria-live="polite"></output>
- <label><select id="sort" aria-label="Trier les produits">
-  <option value="">En vedette</option>
-  <option value="relevant">Le plus pertinent</option>
-  <option value="sales">Meilleures ventes</option>
-  <option value="name">Alphabétique, de A à Z</option>
-  <option value="reverse">Alphabétique, de Z à A</option>
-  <option value="up">Prix: faible à élevé</option>
-  <option value="down">Prix: élevé à faible</option>
-  <option value="oldest">Date, de la plus ancienne à la plus récente</option>
-  <option value="newest">Date, de la plus récente à la plus ancienne</option>
- </select></label>
 </div>
-<p id="sort-note" role="status" hidden></p>
 <section id="models" aria-label="Produits"></section>
 </div>
 </div>
@@ -105,4 +96,29 @@
 <section class="footer-help"><button onclick="contact()">Écrivez-nous <svg viewBox="0 0 24 24"><path d="M3 3h18v14H10l-6 4v-4H3zM7 8h10M7 12h6"/></svg></button></section>
 </footer>
 <dialog><button class="close" aria-label="Fermer" onclick="this.parentNode.close()">×</button><article></article></dialog>
+<dialog id="filterDrawer" aria-labelledby="filterTitle">
+ <div class="filter-top">
+  <div><h2 id="filterTitle">Filtrer et trier</h2><output id="previewCount" aria-live="polite"></output></div>
+  <button id="closeFilters" aria-label="Fermer les filtres" autofocus>×</button>
+ </div>
+ <div class="filter-content">
+<div class="sort-bar">
+ <strong>Trier par</strong>
+ <label><select id="sort" aria-label="Trier les produits">
+  <option value="">En vedette</option>
+  <option value="relevant">Le plus pertinent</option>
+  <option value="sales">Meilleures ventes</option>
+  <option value="name">Alphabétique, de A à Z</option>
+  <option value="reverse">Alphabétique, de Z à A</option>
+  <option value="up">Prix: faible à élevé</option>
+  <option value="down">Prix: élevé à faible</option>
+  <option value="oldest">Date, de la plus ancienne à la plus récente</option>
+  <option value="newest">Date, de la plus récente à la plus ancienne</option>
+ </select></label>
+</div>
+<p id="sort-note" role="status" hidden></p>
+  <section id="filters" aria-label="Filtres"></section>
+ </div>
+ <div class="filter-actions"><button id="resetFilters">Tout effacer</button><button id="applyFilters">Appliquer</button></div>
+</dialog>
 <script src="menu.js"></script><script src="shop.js"></script><script src="collection.js"></script></body></html>
