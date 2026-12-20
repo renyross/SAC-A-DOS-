@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier du Sac — Sacs à dos</title><link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="style.css">
+<body class="catalog">
+<div id="notice">Découvrez la collection de sacs à dos <button aria-label="Fermer l’annonce" onclick="this.parentElement.hidden=true">×</button></div>
+<header>
+<a class="logo" href="index.html">VITRINE <small>DU SAC</small></a>
+<nav class="families" aria-label="Familles de sacs à dos"></nav>
+<div class="tools">
+<button class="open-menu" aria-label="Ouvrir le menu" aria-haspopup="dialog" onclick="menu()"><svg viewBox="0 0 24 24"><path d="M2 8H22M7 16H22"/></svg></button>
+<button class="lookup" onclick="searchBags()" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16L21 21"/></svg><span>Rechercher</span></button>
+<button onclick="favorites()" aria-label="Mes favoris"><svg viewBox="0 0 24 24"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>
+<button onclick="personalSpace()" aria-label="Mon espace"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><path d="M3.5 22C6 13 18 13 20.5 22"/></svg></button>
+<button onclick="basket()" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M3.5 7H20.5V22H3.5ZM8 7a4 4 0 0 1 8 0"/></svg><b id="count"></b></button>
+</div>
+</header>
+<main class="store">
+<section class="heading"><a href="collection.html">Sacs à dos</a><h1></h1>
+<p></p></section>
+<div class="browse"><button aria-label="Collection précédente">‹</button><button aria-label="Collection suivante">›</button></div>
+<nav id="shortcuts" aria-label="Collections"></nav>
+<div class="shop-layout">
+<section id="filters" aria-label="Filtres"></section>
+<div class="results">
+<div class="sort-bar">
+ <output id="total" aria-live="polite"></output>
+ <label><select id="sort" aria-label="Trier les produits">
+  <option value="">En vedette</option>
+  <option value="relevant">Le plus pertinent</option>
+  <option value="sales">Meilleures ventes</option>
+  <option value="name">Alphabétique, de A à Z</option>
+  <option value="reverse">Alphabétique, de Z à A</option>
+  <option value="up">Prix: faible à élevé</option>
+  <option value="down">Prix: élevé à faible</option>
+  <option value="oldest">Date, de la plus ancienne à la plus récente</option>
+  <option value="newest">Date, de la plus récente à la plus ancienne</option>
+ </select></label>
+</div>
+<p id="sort-note" role="status" hidden></p>
+<section id="models" aria-label="Produits"></section>
+</div>
+</div>
+<section id="recent"></section>
+<section id="advice"></section>
+<nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Atelier du Sac</a> / <a href="collection.html">Sacs à dos</a></nav>
+</main>
+<footer>
+<section class="perks">
+<button onclick="collection(-1)"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg><span>Collections<small>Tous les sacs à dos</small></span></button>
+<button onclick="guide()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8l-2 6-6 2 2-6Z"/></svg><span>Guide d’achat<small>Bien choisir son sac</small></span></button>
+<button onclick="favorites()"><svg viewBox="0 0 24 24"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg><span>Mes favoris<small>Retrouver ma sélection</small></span></button>
+<button onclick="contact()"><svg viewBox="0 0 24 24"><path d="M2 3h20v14H10l-6 5v-5H2zM6 8h12M6 12h7"/></svg><span>Besoin d’aide ?<small>Contacter la boutique</small></span></button>
+</section>
+<section class="signature"><a href="index.html">VITRINE <small>DU SAC</small></a></section>
+<section class="foot-top">
+<nav aria-label="Collections"><strong>Collections</strong>
+<button onclick="collection(-1)">Tous les sacs à dos</button>
+<button onclick="collection(6)">Voyage</button>
+<button onclick="collection(9)">Ordinateur</button>
+<button onclick="collection(16)">Randonnée</button>
+<button onclick="collection(11)">École</button>
+</nav>
+<nav aria-label="Aide"><strong>Aide &amp; conseils</strong>
+<button onclick="show('Questions fréquentes','<h3>Comment trouver un modèle ?</h3><p>Choisissez une famille dans le menu, puis affinez la sélection avec les filtres.</p><h3>Puis-je commander ?</h3><p>La boutique est en démonstration. Les commandes et les paiements sont désactivés.</p>')">FAQ</button>
+<button onclick="guide()">Guide d’achat</button>
+<button onclick="contact()">Nous contacter</button>
+<button onclick="searchBags()">Rechercher un modèle</button>
+<button onclick="card()">Carte de vœux</button></nav>
+<section class="news"><strong>La lettre de l’Atelier</strong>
+<p>Découvrez les nouveautés et nos idées d’escapades au fil des saisons.</p>
+<a href="mailto:contact@atelierdusac.fr?subject=Inscription%20newsletter&body=Je%20souhaite%20recevoir%20la%20lettre%20de%20l%27Atelier.">Demander mon inscription ↗</a>
+<small>Votre messagerie s’ouvrira pour envoyer votre demande.</small></section>
+<nav aria-label="Mon espace"><strong>Mon espace</strong>
+<button onclick="personalSpace()">Mon compte</button>
+<button onclick="favorites()">Mes favoris</button>
+<button onclick="basket()">Mon panier</button>
+<a href="index.html#journal">Le journal ↗</a></nav>
+</section>
+<section class="payment-strip">
+<h3>Paiements envisagés</h3>
+<section class="badges" aria-label="Paiements envisagés, non activés">
+<b>CB</b><b aria-label="Mastercard"><i></i></b><b>VISA</b><b>AMEX</b><b>PayPal</b><b>Apple Pay</b><b>Google Pay</b><b>Alma</b><b>Klarna</b><b>Virement<br>bancaire</b>
+</section>
+</section>
+<section class="footer-base">
+<nav aria-label="Informations et partage">
+<span>© Atelier du Sac 2026</span>
+<button onclick="footerInfo('privacy')">Données personnelles</button>
+<button onclick="menu()">Plan du site</button>
+<button onclick="footerInfo('credits')">Crédits et mentions légales</button>
+<button onclick="footerInfo('sales')">Conditions de vente</button>
+<button onclick="footerInfo('storage')">Cookies et stockage</button>
+<button onclick="footerInfo('access')">Accessibilité</button>
+<button onclick="footerInfo('products')">Informations produits</button>
+<button onclick="copyPage(this)">Copier le lien</button>
+<button onclick="emailPage()">Partager par e-mail</button>
+<button onclick="footerInfo('settings')">Paramètres de confidentialité</button>
+</nav>
+<section class="footer-actions">
+<button class="locale" onclick="show('France','Français · Euro (€)')" aria-label="France, français, euro">France ⌃</button>
+<button class="to-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</section>
+</section>
+<section class="footer-help"><button onclick="contact()">Écrivez-nous <svg viewBox="0 0 24 24"><path d="M3 3h18v14H10l-6 4v-4H3zM7 8h10M7 12h6"/></svg></button></section>
+</footer>
+<dialog><button class="close" aria-label="Fermer" onclick="this.parentNode.close()">×</button><article></article></dialog>
+<script src="menu.js"></script><script src="shop.js"></script><script src="collection.js"></script></body></html>
