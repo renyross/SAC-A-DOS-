@@ -220,3 +220,16 @@ main.store{font:400 clamp(13px,.94vw,17px)/1.4 var(--site-font);padding:1.6vw 2.
  .showcase .mobile-gifts+.mobile-copy h2{margin-bottom:10px;font:700 clamp(22px,5.5vw,30px)/1.15 var(--site-font);letter-spacing:-.025em;transform:none;width:auto}
  .showcase .mobile-gifts+.mobile-copy p{display:block;overflow:visible}
 }
+
+.mobile-collection-link{display:none}
+@media(max-width:760px){
+ .store .women-showcase .feature{
+  display:flex;margin-inline:-2.8vw;width:auto;aspect-ratio:1;
+  justify-content:center;align-items:center
+ }
+ .store .women-showcase .feature:after{content:"";position:absolute;inset:0;background:#0003;z-index:-1}
+ .store .women-showcase .feature>div,.women-showcase .mobile-copy small{display:none}
+ .store .women-showcase .feature span{display:block;margin:0;padding:1.1em 1.65em;font-weight:600}
+ .store .women-showcase .mobile-copy{padding:0 4px 20px}
+ .store .women-showcase .mobile-copy p{display:block;overflow:visible}
+}

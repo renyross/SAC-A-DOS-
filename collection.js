@@ -485,19 +485,19 @@ function showcase(id,overlay){
  const caption=`<div><h2 id="selection-${id}">${title}</h2><p>${copy}</p></div>`
  const mobileTitle=imageOnly?'Pour le quotidien':title
  const mobileCopy=imageOnly?'Découvrez les modèles Bureau et Rive, puis faites défiler les sacs pour comparer les formats et les coloris.':copy
- const audience=id===1?'femme':'homme'
- const giftBanner=id<2?`<div class="holiday-pair mobile-gifts">
-  <div class="gift-${audience}">
-   <a href="${collectionUrl(id)}">Cadeaux pour ${audience}</a>
+ const giftBanner=id===0?`<div class="holiday-pair mobile-gifts">
+  <div class="gift-homme">
+   <a href="${collectionUrl(id)}">Cadeaux pour homme</a>
    <a href="${collectionUrl(33)}">Petits cadeaux</a>
   </div>
  </div>`:''
+ if(id===1)row.classList.add('women-showcase')
  const controls=`<div class="steps">
   <button aria-label="Produit précédent">‹</button><button aria-label="Produit suivant">›</button>
  </div>`
  row.innerHTML=`<a class="feature" href="${id===current?'#models':collectionUrl(id)}">
   <img loading="lazy" src="${picture}.jpg" alt="">
-  ${overlay&&!imageOnly?caption+'<span>Voir la collection</span>':''}
+  ${overlay&&!imageOnly?caption+'<span>Voir la collection</span>':id===1?'<span class="mobile-collection-link">Voir la collection</span>':''}
  </a>
  <div class="selection">
   ${giftBanner}
