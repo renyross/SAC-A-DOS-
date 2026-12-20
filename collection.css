@@ -52,13 +52,12 @@ main.store{font:400 clamp(13px,.94vw,17px)/1.4 var(--site-font);padding:1.6vw 2.
  main.store{padding-top:24px}
  .store .heading p{max-width:none;margin-bottom:0}
  .store .browse{display:none}
- #shortcuts{grid-auto-columns:68.75%;margin:24px -2.8vw 24px 0}
+ #shortcuts{margin:24px 0}
  #shortcuts a{padding-bottom:clamp(16px,4vw,24px);font-size:clamp(14px,2.7vw,17px);line-height:1.45}
  #shortcuts strong,#shortcuts a>span:last-child{padding-inline:4.7%}
  #shortcuts strong{margin:1.1em 0 .35em;font-weight:500;color:#101214}
  #shortcuts a>span:last-child{color:#858b92;font-weight:400}
  #models{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
- .store #recent>div{grid-auto-columns:49%}
  .store #recent h2{font-size:16px}
  .erase{font-size:11px;margin:2px 0}
  #advice{padding:18px 4px}

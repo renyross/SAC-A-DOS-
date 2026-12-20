@@ -458,9 +458,14 @@ body.home>header.scrolled{
  .home .intro p{margin-bottom:20px}
  .mobile-copy p:not(.expanded){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
  .mobile-copy button{margin-top:14px;padding:4px 0;font-weight:500;font-size:14px}
- .home .rail .grid,.store .showcase .line,.store #models>.showcase .line{
-  margin-right:-2.8vw;grid-auto-columns:70%;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory
+ .home .rail .grid,.store .showcase .line,.store #models>.showcase .line,
+ .store #shortcuts,.store #recent>div,.catalog .rec-list{
+  grid-auto-columns:calc(50% - 2px);gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory
  }
- .home .rail .product{scroll-snap-align:start;text-align:left}
+ .home .rail .product,.store #recent .bag-card{scroll-snap-align:start;text-align:left}
+ .store #recent{padding-inline:2.8vw}
+ .store #recent .bag-card{padding:0}
+ .store #shortcuts a{border:0;box-shadow:inset 0 0 0 1px #e1e2e4}
+ .catalog .rec-list{width:94.4cqw;margin-inline:calc(50% - 47.2cqw)}
  .home .rail .photo{margin-bottom:12px}
 }
