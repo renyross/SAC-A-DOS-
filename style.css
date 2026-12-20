@@ -450,7 +450,7 @@ body.home>header.scrolled{
  .home .intro,.showcase .mobile-copy{padding:10px 0 clamp(36px,11vw,64px);text-align:left}
  .home .intro{padding-top:32px;padding-bottom:24px}
  .home .intro small,.mobile-copy small{display:block;color:#71767c;font:500 13px/1.4 var(--site-font)}
- .home .intro h2,.showcase .mobile-copy h2{
+ .showcase .mobile-copy h2{
   margin:6px 0 14px;font:900 clamp(28px,6.6vw,40px)/1.04 Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;
   text-transform:uppercase;letter-spacing:-.04em;transform:scaleX(.82);transform-origin:left;width:121.95%
  }
@@ -468,4 +468,21 @@ body.home>header.scrolled{
  .store #shortcuts a{border:0;box-shadow:inset 0 0 0 1px #e1e2e4}
  .catalog .rec-list{width:94.4cqw;margin-inline:calc(50% - 47.2cqw)}
  .home .rail .photo{margin-bottom:12px}
+}
+
+/* Titres des sections de l’accueil */
+.home .intro h2,.home .caption :is(h1,h2),.home .hero-collections a,
+.home #communaute h2,.home .journal h2{
+ font:700 clamp(24px,2.1vw,42px)/1.12 var(--site-font);
+ letter-spacing:-.02em;text-transform:uppercase;text-align:left;
+ text-wrap:balance
+}
+.home .intro h2{color:#101010;margin:6px 0 10px}
+.home .intro p{font:400 clamp(14px,1.05vw,18px)/1.4 var(--site-font);color:#686c73;max-width:60ch}
+@media(max-width:760px){
+ .home .intro h2,.home .caption :is(h1,h2),.home #communaute h2,.home .journal h2{
+  font-size:clamp(22px,5.75vw,30px)
+ }
+ .home .intro{padding-inline:1vw}
+ .home .intro p{font-size:clamp(14px,3vw,17px)}
 }
