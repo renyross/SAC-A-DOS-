@@ -485,6 +485,13 @@ function showcase(id,overlay){
  const caption=`<div><h2 id="selection-${id}">${title}</h2><p>${copy}</p></div>`
  const mobileTitle=imageOnly?'Pour le quotidien':title
  const mobileCopy=imageOnly?'Découvrez les modèles Bureau et Rive, puis faites défiler les sacs pour comparer les formats et les coloris.':copy
+ const audience=id===1?'femme':'homme'
+ const giftBanner=id<2?`<div class="holiday-pair mobile-gifts">
+  <div class="gift-${audience}">
+   <a href="${collectionUrl(id)}">Cadeaux pour ${audience}</a>
+   <a href="${collectionUrl(33)}">Petits cadeaux</a>
+  </div>
+ </div>`:''
  const controls=`<div class="steps">
   <button aria-label="Produit précédent">‹</button><button aria-label="Produit suivant">›</button>
  </div>`
@@ -493,6 +500,7 @@ function showcase(id,overlay){
   ${overlay&&!imageOnly?caption+'<span>Voir la collection</span>':''}
  </a>
  <div class="selection">
+  ${giftBanner}
   <div class="mobile-copy">
    <small>${id<2?categories[id][1]:'Collection'}</small>
    <h2>${mobileTitle}</h2>
