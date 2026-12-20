@@ -322,7 +322,7 @@ function displayModels(preview=false){
    }
    active.append(remove)
   }
-  filters.querySelectorAll('details').forEach(section=>{
+  filters.querySelectorAll('details:not(.desktop-sort)').forEach(section=>{
    const summary=section.querySelector('summary')
    const n=section.querySelectorAll('input:checked').length
    summary.querySelector('span')?.remove()
@@ -380,6 +380,34 @@ const sortNote=$('#sort-note')
 const resetFilters=$('#resetFilters')
 const availability=filters.firstElementChild
 const priceFilter=availability.nextElementSibling
+const desktopHeading=document.createElement('div')
+desktopHeading.className='desktop-filters'
+desktopHeading.innerHTML='<h2>Filtrer et trier</h2>'
+const desktopSort=document.createElement('details')
+desktopSort.className='desktop-sort'
+desktopSort.open=true
+const sortLabels={up:'Prix croissant',down:'Prix décroissant',relevant:'Pertinence',newest:'Nouveautés'}
+const mainOrders=['up','down','relevant','newest','']
+const options=[...sortField.options]
+function radioOption(option){
+ return `<label><input type="radio" name="desktopOrder" value="${option.value}">${sortLabels[option.value]||option.textContent}</label>`
+}
+desktopSort.innerHTML='<summary>Trier par</summary>'+
+ mainOrders.map(value=>radioOption(options.find(option=>option.value===value))).join('')+
+ '<button type="button" aria-expanded="false" aria-controls="extraOrders">Plus d’options</button>'+
+ '<div id="extraOrders" hidden>'+options.filter(option=>!mainOrders.includes(option.value)).map(radioOption).join('')+'</div>'
+const moreOrders=desktopSort.querySelector('button')
+function expandOrders(open){
+ desktopSort.querySelector('#extraOrders').hidden=!open
+ moreOrders.setAttribute('aria-expanded',String(open))
+ moreOrders.textContent=open?'Moins d’options':'Plus d’options'
+}
+moreOrders.onclick=()=>expandOrders(moreOrders.getAttribute('aria-expanded')==='false')
+desktopSort.onchange=event=>{sortField.value=event.target.value}
+function syncSort(){
+ expandOrders(!mainOrders.includes(sortField.value))
+ desktopSort.querySelectorAll('input').forEach(input=>input.checked=input.value===sortField.value)
+}
 function applySelection(){
  applied=selection()
  displayModels()
@@ -388,7 +416,8 @@ function placeFilters(){
  if(drawer.open)drawer.close()
  setChoices(applied)
  if(mobileFilters.matches){
-  $('.filter-trigger').append($('#total'))
+  desktopHeading.remove()
+  desktopSort.remove()
   $('.filter-content').append(sortBar,sortNote,$('#activeChoices'),filters)
   $('.filter-actions').prepend(resetFilters)
   resetFilters.textContent='Tout effacer'
@@ -396,12 +425,13 @@ function placeFilters(){
   filters.querySelectorAll('details').forEach(section=>section.open=false)
  }else{
   $('.shop-layout').prepend(filters)
-  $('.results').prepend(sortBar,sortNote)
-  sortBar.prepend($('#total'))
   availability.remove()
-  filters.append(priceFilter,resetFilters)
-  priceFilter.open=true
-  resetFilters.textContent='Effacer les filtres'
+  desktopHeading.append(resetFilters)
+  desktopSort.append(sortNote)
+  filters.append(priceFilter)
+  filters.querySelectorAll('details').forEach(section=>section.open=false)
+  filters.prepend(desktopHeading,desktopSort)
+  syncSort()
  }
  displayModels()
 }
@@ -409,7 +439,7 @@ mobileFilters.addEventListener('change',placeFilters)
 filters.onchange=sortField.onchange=()=>mobileFilters.matches?displayModels(true):applySelection()
 resetFilters.onclick=()=>{
  setChoices({selected:[],order:''})
- if(!mobileFilters.matches)applySelection()
+ if(!mobileFilters.matches){syncSort();applySelection()}
 }
 $('#applyFilters').onclick=()=>{
  applySelection()
