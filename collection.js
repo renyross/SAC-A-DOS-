@@ -369,6 +369,8 @@ function showcase(id,overlay){
  if(imageOnly)row.setAttribute('aria-label',title)
  else row.setAttribute('aria-labelledby','selection-'+id)
  const caption=`<div><h2 id="selection-${id}">${title}</h2><p>${copy}</p></div>`
+ const mobileTitle=imageOnly?'Pour le quotidien':title
+ const mobileCopy=imageOnly?'Découvrez les modèles Bureau et Rive, puis faites défiler les sacs pour comparer les formats et les coloris.':copy
  const controls=`<div class="steps">
   <button aria-label="Produit précédent">‹</button><button aria-label="Produit suivant">›</button>
  </div>`
@@ -377,12 +379,28 @@ function showcase(id,overlay){
   ${overlay&&!imageOnly?caption+'<span>Voir la collection</span>':''}
  </a>
  <div class="selection">
+  <div class="mobile-copy">
+   <small>${id<2?categories[id][1]:'Collection'}</small>
+   <h2>${mobileTitle}</h2>
+   <p id="description-${id}">${mobileCopy}</p>
+   <button hidden aria-controls="description-${id}" aria-expanded="false">Voir plus</button>
+  </div>
   ${overlay?'':`<div class="selection-head">${caption}${controls}</div>`}
   <div class="line" tabindex="0">${items.map(i=>tile(i)).join('')}</div>
   ${overlay?controls:''}
  </div>`
  row.querySelector('.feature').setAttribute('aria-label','Voir la collection '+title)
  const line=row.querySelector('.line')
+ const description=row.querySelector('.mobile-copy p')
+ const more=description.nextElementSibling
+ more.onclick=()=>{
+  const expanded=description.classList.toggle('expanded')
+  more.setAttribute('aria-expanded',String(expanded))
+  more.textContent=expanded?'Voir moins':'Voir plus'
+ }
+ new ResizeObserver(()=>{
+  more.hidden=!description.classList.contains('expanded')&&description.scrollHeight<=description.clientHeight+1
+ }).observe(description)
  row.querySelectorAll('.steps button').forEach((button,index)=>{
   button.onclick=()=>{
    const step=line.children[1].offsetLeft-line.children[0].offsetLeft

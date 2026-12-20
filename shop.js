@@ -67,7 +67,7 @@ function select(i,n,scroll=true){
   hero.querySelectorAll('.scene img').forEach((img,j)=>img.setAttribute('aria-hidden',j!==n))
  }
  const s=sets[i],el=$('#list'+i)
- el.innerHTML='<div class="intro">'+(i===2?'<h2>Collections de sacs à dos</h2>':'')+'<p>'+s[1]+'</p>'+[0,1].map(j=>btn(s[2+j],'select('+i+','+j+',false)',j===n?'active':'')).join('')+'</div>'+grid(s[4+n])
+ el.innerHTML='<div class="intro"><small class="mobile-label">'+s[2+n]+'</small><h2 class="'+(i===2?'':'mobile-label')+'">'+(i===2?'Collections de sacs à dos':s[0])+'</h2><p>'+s[1]+'</p>'+[0,1].map(j=>btn(s[2+j],'select('+i+','+j+',false)',j===n?'active':'')).join('')+'</div>'+grid(s[4+n])
  const rail=document.createElement('div')
  rail.className='rail'
  rail.append(el.querySelector('.grid'))

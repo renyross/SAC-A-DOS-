@@ -441,3 +441,26 @@ body.home>header.scrolled{
 .home .intro p{margin-left:0}
 .home .intro button,.home .banner:not(:first-child) .caption button{margin-left:0;margin-right:1.6em}
 .home .hero-collections{text-align:left}
+
+.mobile-label,.mobile-copy{display:none}
+@media(max-width:760px){
+ .home .mobile-label,.showcase .mobile-copy{display:block}
+ .showcase .feature,.showcase .selection-head,.showcase .steps,
+ .home .rail .next,.home .rail:after{display:none}
+ .home .intro,.showcase .mobile-copy{padding:10px 0 clamp(36px,11vw,64px);text-align:left}
+ .home .intro{padding-top:32px;padding-bottom:24px}
+ .home .intro small,.mobile-copy small{display:block;color:#71767c;font:500 13px/1.4 var(--site-font)}
+ .home .intro h2,.showcase .mobile-copy h2{
+  margin:6px 0 14px;font:900 clamp(28px,6.6vw,40px)/1.04 Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:-.04em;transform:scaleX(.82);transform-origin:left;width:121.95%
+ }
+ .home .intro p,.showcase .mobile-copy p{margin:0;max-width:none;font:400 clamp(14px,3vw,17px)/1.45 var(--site-font)}
+ .home .intro p{margin-bottom:20px}
+ .mobile-copy p:not(.expanded){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ .mobile-copy button{margin-top:14px;padding:4px 0;font-weight:500;font-size:14px}
+ .home .rail .grid,.store .showcase .line,.store #models>.showcase .line{
+  margin-right:-2.8vw;grid-auto-columns:70%;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory
+ }
+ .home .rail .product{scroll-snap-align:start;text-align:left}
+ .home .rail .photo{margin-bottom:12px}
+}
