@@ -17,8 +17,8 @@ main.store{font:400 clamp(13px,.94vw,17px)/1.4 var(--site-font);padding:1.6vw 2.
 #filters summary,#filters label{display:flex;align-items:center;cursor:pointer;gap:12px}
 #filters summary{min-height:56px;padding:12px 0;font-weight:700}
 #filters summary::-webkit-details-marker{display:none}
-#filters summary:after{content:"+";margin-left:auto;font:400 22px/1 var(--site-font)}
-#filters details[open] summary:after{content:"−"}
+#filters summary:after{content:"";margin:0 6px 4px auto;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#filters details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
 #filters details[open]{padding-bottom:14px}
 #filters label{min-height:44px;font-size:14px;padding:6px 4px}
 #filters label:hover{background:#f6f6f6}
@@ -124,13 +124,34 @@ main.store{font:400 clamp(13px,.94vw,17px)/1.4 var(--site-font);padding:1.6vw 2.
 #filterDrawer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #filterDrawer::backdrop{background:#0005}
 .filter-top{justify-content:space-between;padding:24px var(--inset) 20px;border-bottom:1px solid #e4e4e4}
-#filterTitle{font-size:24px;letter-spacing:-.03em;margin:0 0 4px}
+#filterTitle{font-size:clamp(20px,5.6vw,26px);letter-spacing:-.035em;text-transform:uppercase;line-height:1.15;margin:0 0 6px}
 #previewCount{font-size:14px;color:#606060}
-#closeFilters{width:44px;height:44px;margin-right:-10px;font:400 30px/1 var(--site-font)}
+#closeFilters{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;font:400 30px/1 var(--site-font)}
 .filter-content{overflow:auto;overscroll-behavior:contain;padding:22px var(--inset)}
-#filterDrawer .sort-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px}
+#filterDrawer .sort-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#filterDrawer .sort-bar strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 #filterDrawer .sort-bar label{width:100%}
-#filterDrawer .sort-bar select{padding-left:12px;border:1px solid #ccc;border-radius:0;color:#111;background:white}
+#activeChoices:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+#activeChoices button{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#f2f2f2;font-size:13px}
+#activeChoices button:after{content:"×";font-size:18px}
+#filterDrawer #filters summary span{display:grid;place-items:center;color:white;background:#111;border-radius:50%;height:21px;min-width:21px;font-weight:600}
+#filterDrawer #filters label{padding-inline:0;gap:10px}
+#filterDrawer #filters label:has(.filter-chip){display:inline-flex;width:50%;padding-right:10px;vertical-align:top;gap:6px;font-size:13px;overflow-wrap:anywhere}
+#filterDrawer #filters .filter-chip{width:18px;height:18px;margin:0;border-radius:50%}
+#filterDrawer #filters label:has(.filter-chip) input{position:absolute;opacity:0}
+#filterDrawer .filter-chip{outline-offset:2px}
+#filterDrawer input:checked+.filter-chip{outline:2px solid #111}
+#filterDrawer input:focus-visible+.filter-chip{outline:2px dashed #111}
+#filterDrawer #filters label:has(.filter-chip){padding-left:4px;position:relative}
+#filterDrawer #filters label:has(.filter-chip) small{min-width:auto}
+#filterDrawer #filters label:has(.filter-chip):nth-of-type(even){padding-left:12px;padding-right:0}
+#filterDrawer #filters label:has(input:checked){background:transparent}
+#filterDrawer #filters small{color:#717171}
+#filterDrawer #filters summary{font-size:16px}
+#filterDrawer #filters details p{font-size:14px}
+#filterDrawer #sort-note{text-align:left;margin-bottom:16px}
+
+#filterDrawer .sort-bar select{height:48px;padding-left:14px;border:1px solid #ccc;border-radius:0;color:#111;background:white}
 #filterDrawer .sort-bar select:hover{border-color:#111}
 .filter-actions{border-top:1px solid #e4e4e4;padding:18px var(--inset) calc(18px + env(safe-area-inset-bottom))}
 .filter-actions button{height:48px;font-weight:600;font-size:14px}

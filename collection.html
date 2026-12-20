@@ -99,7 +99,7 @@
 <dialog id="filterDrawer" aria-labelledby="filterTitle">
  <div class="filter-top">
   <div><h2 id="filterTitle">Filtrer et trier</h2><output id="previewCount" aria-live="polite"></output></div>
-  <button id="closeFilters" aria-label="Fermer les filtres" autofocus>×</button>
+  <button id="closeFilters" aria-label="Fermer les filtres" autofocus><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
  </div>
  <div class="filter-content">
 <div class="sort-bar">
@@ -117,6 +117,7 @@
  </select></label>
 </div>
 <p id="sort-note" role="status" hidden></p>
+  <div id="activeChoices" aria-label="Filtres sélectionnés"></div>
   <section id="filters" aria-label="Filtres"></section>
  </div>
  <div class="filter-actions"><button id="resetFilters">Tout effacer</button><button id="applyFilters">Appliquer</button></div>

@@ -304,11 +304,29 @@ function displayModels(preview=false){
  const count=list.length+' produit'+(list.length===1?'':'s')
  if(preview===true){
   $('#previewCount').textContent=count
+  $('#applyFilters').textContent='Appliquer · '+list.length
+  const active=$('#activeChoices')
+  active.replaceChildren()
+  for(const input of selected){
+   const label=groups[input.dataset.group][input.value][0]
+   const remove=document.createElement('button')
+   remove.type='button'
+   remove.textContent=label
+   remove.setAttribute('aria-label','Retirer le filtre '+label)
+   remove.onclick=()=>{
+    const index=[...active.children].indexOf(remove)
+    input.checked=false
+    displayModels(true)
+    const next=active.children[index]||active.lastElementChild||input.closest('details').querySelector('summary')
+    next.focus({preventScroll:true})
+   }
+   active.append(remove)
+  }
   filters.querySelectorAll('details').forEach(section=>{
    const summary=section.querySelector('summary')
    const n=section.querySelectorAll('input:checked').length
    summary.querySelector('span')?.remove()
-   if(n)summary.insertAdjacentHTML('beforeend',`<span>(${n})</span>`)
+   if(n)summary.insertAdjacentHTML('beforeend',`<span>${n}</span>`)
   })
   return
  }
@@ -371,7 +389,7 @@ function placeFilters(){
  setChoices(applied)
  if(mobileFilters.matches){
   $('.filter-trigger').append($('#total'))
-  $('.filter-content').append(sortBar,sortNote,filters)
+  $('.filter-content').append(sortBar,sortNote,$('#activeChoices'),filters)
   $('.filter-actions').prepend(resetFilters)
   resetFilters.textContent='Tout effacer'
   filters.prepend(availability,priceFilter)
